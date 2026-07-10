@@ -22,6 +22,7 @@ model Lawyer {
   telegramId   String?
   clients      Client[]
   logs         NotificationLog[]
+  pendingLogs  PendingStatusNotification[]
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
 }
@@ -34,10 +35,27 @@ model Client {
   status    ClientStatus      @default(NEW)
   lawyer    Lawyer            @relation(fields: [lawyerId], references: [id], onDelete: Cascade)
   logs      NotificationLog[]
+  pending   PendingStatusNotification?
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt
 
   @@index([lawyerId, status])
+}
+
+model PendingStatusNotification {
+  id        String       @id @default(cuid())
+  lawyerId  String
+  clientId  String       @unique
+  clientName String
+  oldStatus ClientStatus
+  newStatus ClientStatus
+  dueAt     DateTime
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  lawyer    Lawyer       @relation(fields: [lawyerId], references: [id], onDelete: Cascade)
+  client    Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([lawyerId, dueAt])
 }
 
 model NotificationLog {
