@@ -27,6 +27,24 @@ async function writeLog(input: {
   });
 }
 
+export async function sendTelegramChatMessage(chatId: string, text: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+
+  if (!token) {
+    throw new Error("TELEGRAM_BOT_TOKEN is not configured");
+  }
+
+  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text })
+  });
+
+  if (!response.ok) {
+    throw new Error(await response.text());
+  }
+}
+
 async function sendTelegramMessage(lawyer: TelegramLawyer, text: string, type: string, clientId?: string) {
   const payload = { chat_id: lawyer.telegramId, text };
 
@@ -35,33 +53,8 @@ async function sendTelegramMessage(lawyer: TelegramLawyer, text: string, type: s
     return;
   }
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-
-  if (!token) {
-    await writeLog({
-      lawyerId: lawyer.id,
-      clientId,
-      type,
-      status: "failed",
-      payload,
-      errorMessage: "TELEGRAM_BOT_TOKEN is not configured"
-    });
-    return;
-  }
-
   try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      const body = await response.text();
-      await writeLog({ lawyerId: lawyer.id, clientId, type, status: "failed", payload, errorMessage: body });
-      return;
-    }
-
+    await sendTelegramChatMessage(lawyer.telegramId, text);
     await writeLog({ lawyerId: lawyer.id, clientId, type, status: "sent", payload });
   } catch (error) {
     await writeLog({
