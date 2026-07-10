@@ -49,3 +49,22 @@ POST /api/cron/daily-summary?secret=<DAILY_SUMMARY_CRON_SECRET>
 ```
 
 Также можно передать секрет в заголовке `x-cron-secret`.
+
+## Production через Docker Compose
+
+Для сервера используйте `docker-compose.prod.yml`. Пример `.env`:
+
+```env
+POSTGRES_PASSWORD=change-me
+AUTH_SECRET=change-me-to-a-long-random-secret
+TELEGRAM_BOT_TOKEN=
+APP_URL=http://127.0.0.1:13001
+DAILY_SUMMARY_CRON_SECRET=change-me
+APP_PORT=13001
+```
+
+Запуск:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+```
