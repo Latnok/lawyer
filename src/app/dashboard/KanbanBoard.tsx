@@ -1,7 +1,7 @@
 "use client";
 
 import type { ClientStatus } from "@prisma/client";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { moveClientAction } from "@/app/actions";
 import { statusOptions } from "@/lib/status";
 
@@ -99,6 +99,10 @@ export function KanbanBoard({ clients }: KanbanBoardProps) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [activeStatus, setActiveStatus] = useState<ClientStatus | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    setItems(clients);
+  }, [clients]);
 
   const filteredItems = useMemo(() => {
     const { start, end } = getFilterRange(filterMode, customFrom, customTo);
