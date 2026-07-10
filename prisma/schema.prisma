@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ClientStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+model Lawyer {
+  id           String            @id @default(cuid())
+  email        String            @unique
+  passwordHash String
+  name         String
+  photoUrl     String?
+  telegramId   String?
+  clients      Client[]
+  logs         NotificationLog[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model Client {
+  id        String            @id @default(cuid())
+  lawyerId  String
+  name      String
+  phone     String
+  status    ClientStatus      @default(NEW)
+  lawyer    Lawyer            @relation(fields: [lawyerId], references: [id], onDelete: Cascade)
+  logs      NotificationLog[]
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  @@index([lawyerId, status])
+}
+
+model NotificationLog {
+  id           String   @id @default(cuid())
+  lawyerId     String
+  clientId     String?
+  type         String
+  channel      String
+  status       String
+  payload      Json
+  errorMessage String?
+  lawyer       Lawyer   @relation(fields: [lawyerId], references: [id], onDelete: Cascade)
+  client       Client?  @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([lawyerId, type, createdAt])
+}

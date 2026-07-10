@@ -1,0 +1,51 @@
+# CRM юриста
+
+MVP веб-CRM для юриста: авторизация, таблица клиентов, статусы, счетчики, профиль и Telegram-уведомления.
+
+## Запуск
+
+1. Установить зависимости:
+
+```bash
+npm install
+```
+
+2. Создать `.env` на основе `.env.example`.
+
+3. Поднять PostgreSQL:
+
+```bash
+docker compose up -d
+```
+
+4. Применить миграции и заполнить тестовые данные:
+
+```bash
+npm run prisma:migrate
+npm run prisma:seed
+```
+
+5. Запустить приложение:
+
+```bash
+npm run dev
+```
+
+Тестовый пользователь после seed:
+
+- email: `lawyer@example.com`
+- пароль: `password123`
+
+## Telegram
+
+Для уведомлений заполните `TELEGRAM_BOT_TOKEN` в `.env`, а в профиле юриста укажите Telegram ID. Если токен или Telegram ID не настроены, основной сценарий CRM продолжит работать, а попытка уведомления будет записана в `NotificationLog`.
+
+## Ежедневная сводка
+
+Endpoint для планировщика:
+
+```text
+POST /api/cron/daily-summary?secret=<DAILY_SUMMARY_CRON_SECRET>
+```
+
+Также можно передать секрет в заголовке `x-cron-secret`.

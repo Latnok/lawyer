@@ -1,0 +1,555 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --text: #18212f;
+  --muted: #667085;
+  --line: #d8dee8;
+  --brand: #176b5d;
+  --brand-strong: #0f4f45;
+  --danger-bg: #fff1f0;
+  --danger-text: #a4262c;
+  --warning-bg: #fff7db;
+  --warning-text: #8a5a00;
+  --success-bg: #e8f6ef;
+  --success-text: #137047;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Arial,
+    "Helvetica Neue",
+    sans-serif;
+}
+
+a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+button:hover {
+  background: var(--brand-strong);
+}
+
+button.secondary {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background: #eef2f5;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  padding: 9px 11px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 34px;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 32px;
+  box-shadow: 0 18px 50px rgb(20 36 64 / 10%);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.muted,
+.hint {
+  color: var(--muted);
+}
+
+.hint {
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 180px auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.inline-form-client {
+  grid-template-columns: 1.2fr 1fr auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat,
+.panel,
+.kanban-section,
+.profile-preview {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.stat {
+  padding: 18px;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 32px;
+}
+
+.panel {
+  margin-bottom: 18px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: #475467;
+  font-size: 13px;
+}
+
+.status-form {
+  display: grid;
+  grid-template-columns: 150px auto;
+  gap: 8px;
+}
+
+.kanban-section {
+  margin-bottom: 18px;
+  padding: 20px;
+}
+
+.kanban-board-header {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.kanban-board-header h2 {
+  margin-bottom: 6px;
+}
+
+.kanban-filters {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filter-button {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #344054;
+  padding: 8px 12px;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+  border-color: var(--brand);
+  background: #e3ece9;
+  color: var(--brand-strong);
+}
+
+.custom-period {
+  display: grid;
+  grid-template-columns: 150px 150px;
+  gap: 10px;
+}
+
+.custom-period label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.custom-period input {
+  min-height: 38px;
+}
+
+.board-empty {
+  margin-bottom: 12px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.kanban-column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f9fb;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.kanban-column.is-drop-target {
+  border-color: var(--brand);
+  background: #eef7f4;
+}
+
+.kanban-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px;
+}
+
+.kanban-column-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.kanban-column-header span {
+  display: inline-grid;
+  min-width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  background: #e3ece9;
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.kanban-cards {
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: 12px;
+  min-height: 280px;
+  padding: 12px;
+}
+
+.client-card,
+.kanban-empty {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.client-card {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 22px rgb(20 36 64 / 7%);
+  cursor: grab;
+  transition:
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.client-card:active {
+  cursor: grabbing;
+}
+
+.client-card.is-dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px rgb(20 36 64 / 6%);
+}
+
+.client-card-main h4 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.phone-link {
+  color: #475467;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.client-meta {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.client-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.client-meta dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.client-meta dd {
+  margin: 0;
+  color: #344054;
+  font-size: 13px;
+  text-align: right;
+}
+
+.kanban-empty {
+  display: grid;
+  min-height: 128px;
+  place-items: center;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.empty,
+.error-box {
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.empty {
+  background: #f7f9fb;
+  color: var(--muted);
+}
+
+.error-box {
+  margin-bottom: 16px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-weight: 700;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+}
+
+.profile-preview {
+  align-self: start;
+  padding: 24px;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  background: #dfe8ed;
+  color: var(--brand);
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  display: inline-flex;
+  margin-top: 12px;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.badge.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  .nav-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inline-form,
+  .inline-form-client,
+  .stats-grid,
+  .kanban-board-header,
+  .kanban-board,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-filters {
+    justify-items: stretch;
+  }
+
+  .filter-buttons {
+    justify-content: stretch;
+  }
+
+  .filter-button {
+    flex: 1 1 120px;
+  }
+
+  .custom-period {
+    grid-template-columns: 1fr;
+  }
+
+  .status-form {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
